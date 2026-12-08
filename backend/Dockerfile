@@ -11,11 +11,16 @@ RUN useradd -m -s /bin/bash -u 1001 appuser
 WORKDIR /home/appuser
 
 # Copy dependency file
-COPY conda-lock.yml .
+COPY environment.yml . 
 
-# Accept conda TOS and create environment with dependencies
-ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=true
-RUN conda create --file conda-lock.yml --name thematic_back --quiet && \
+# Set environment variables
+ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=true \
+    OLLAMA_NO_CLOUD=1 \
+    OLLAMA_CONTEXT_LENGTH=16384 \
+    PYTHONUNBUFFERED=1
+
+# Create environment with dependencies
+RUN conda create --file environment.yml --name thematic_back --quiet && \
     conda config --set default_activation_env thematic_back
 
 # Copy rest of the files
@@ -30,4 +35,4 @@ USER 1001
 
 # Expose port and start API
 EXPOSE 8000
-CMD ["conda","run","-n","thematic_back","uvicorn","main:app","--host","0.0.0.0","--port","8000"]
+CMD ["conda","run","--no-capture-output","-n","thematic_back","uvicorn","main:app","--host","0.0.0.0","--port","8000"]

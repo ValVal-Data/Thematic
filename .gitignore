@@ -12,5 +12,5 @@ Thematic.code-workspace
 **/.mypy_cache/
 **/.ruff_cache/
 **/.vscode/
-**/.streamlit/
+**/backend/documents/
 !backend/tests/fixtures/**

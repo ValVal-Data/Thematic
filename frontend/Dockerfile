@@ -14,7 +14,9 @@ WORKDIR /home/appuser
 COPY conda-lock.yml .
 
 # Accept conda TOS and create environment with dependencies
-ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=true
+ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=true \
+    PYTHONUNBUFFERED=1
+
 RUN conda create --file conda-lock.yml --name thematic_front --quiet && \
     conda config --set default_activation_env thematic_front
 
@@ -28,4 +30,4 @@ RUN chown -R 1001:1001 ./.streamlit
 USER 1001
 
 # Start Streamlit
-CMD ["conda","run","-n","thematic_front","streamlit","run","app.py"]
+CMD ["conda","run","--no-capture-output","-n","thematic_front","streamlit","run","app.py"]

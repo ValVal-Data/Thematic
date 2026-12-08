@@ -1,0 +1,20 @@
+# Use Ollama official image
+FROM ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+
+# Switch directory
+WORKDIR /home/appuser
+
+# Set environment variables
+ENV OLLAMA_NO_CLOUD=1
+
+# Copy modelfiles
+COPY ./backend/models .
+
+# Get the ollama images and create custom one
+RUN ollama serve & \
+    SERVER_PID=$! &&\
+    while ! ollama list > /dev/null 2>&1; do sleep 1; done && \
+    ollama pull gemma4:e4b && \
+    ollama pull embeddinggemma && \
+    ollama create thematic_gemma4e4b -f Modelfile && \
+    kill $SERVER_PID

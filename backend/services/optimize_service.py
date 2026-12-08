@@ -268,7 +268,7 @@ def calc_ES(w: np.ndarray, ret: np.ndarray, alpha: float = 0.975) -> float:
 
     Parameters:
         w (np.ndarray): Weights
-        ret (np.ndarray): Close value data frame with each equity as column
+        ret (np.ndarray): Returns as an array
         alpha=0.975 (float): Confidence level
 
     Returns:

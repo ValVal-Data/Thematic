@@ -1,7 +1,7 @@
 # Thematic Investment Portfolio Optimization Plateform
 
  
-**Date:** October 2026  
+**Date:** November 2026  
 **Purpose:** Educational investment research case study  
 
 ---
@@ -13,19 +13,19 @@ This repository is provided solely for educational and illustrative purposes. It
 
 This project is under active development
 
-A AI copilot is being implemented
-
 ### Roadmap
-- [x] Implemented sqlite database
-- [x] Thematic scoring interface
-- [x] Portfolio Optimization interface
-- [x] Analytics interface
-
+- [x] AI copilot implementation
+- [x] AI tool calling
+- [x] AI RAG
 
 <img src="figures/Thematic_plateform.gif"  width="400">  
 
+<img src="figures/AI.png"  width="600">  
 
-- [ ] AI copilot implementation
+
+- [ ] Multi-Agent Orchestration
+- [ ] Automated RAG Evaluation
+- [ ] Financial Guardrails
 
 
 ## 1.3 Overview
@@ -36,6 +36,8 @@ The project uses investable universe across pharmaceuticals, biotechnology, medi
 Portfolio weights are optimised using a constrained Bayesian maximum-entropy framework. The optimisation seeks to enhance return and thematic exposure while limiting turnover through an entropy penalty relative to prior weights. The strategy is evaluated through turnover, transaction-cost impact, exposure stability, concentration metrics, rolling risk indicators and PCA-based factor decomposition.
 
 To support reproducibility and operational scalability, the research framework has been implemented as a modular, production-ready analytics platform featuring SQL data integration, REST APIs, interactive dashboards, CI/CD pipelines and containerised deployment. The platform enables end-to-end portfolio construction, optimisation and performance analysis through a transparent and extensible architecture.
+
+I elevated the user experience by implementing an AI Agent. This agent utilizes Retrieval-Augmented Generation (RAG) to ground answers in proprietary analytics and leverages Tool Calling to execute complex queries directly against the database, moving the interface from a mere chat window to an active advisory system.
 
 ## 1.4 Project Objective
 The project was designed to support my transition from a PhD in biophysics to finance by applying scientific reasoning, quantitative modelling and Python development to a realistic investment-management problem.
@@ -61,6 +63,7 @@ The central question is:
     1. Scoring
     2. Optimization
     3. Analysis
+    4. AI Assistant
 7. Limitations
 8. Background and motivation
 9. Project Structure
@@ -74,6 +77,7 @@ The central question is:
 - Exposure, concentration and rolling risk diagnostics
 - PCA-based factor decomposition versus global equity benchmarks
 - End-to-end, deployment-ready architecture combining SQL data management, API connectivity, interactive analytics dashboards, CI/CD workflows, and containerized services.
+- AI assistant with tool calling and RAG
 
 # 3. Data sources
 - **Clinical trial** - `https://clinicaltrials.gov/`. Taking: Active, not recruiting
@@ -259,7 +263,14 @@ Available analyses include:
 - Concentration
 - Concentration exposure (HHI index, CRx)
 
+## 6.4 AI Assistant
+<img src="figures/AI.png"  width="600">  
 
+Every page features a persistent AI assistant docked on the right side of the interface. It is designed to help users explore investment themes, inspect underlying assets, and navigate the platform's features in real time.
+
+Capabilities & Tools:
+- **Universe Data Retrieval:** Queries live and historical data for the platform's investment universes. It can fetch asset breakdowns, thematic classifications, and key metrics to answer questions about specific portfolios or sectors.
+- **Documentation Search (RAG):** Uses Retrieval-Augmented Generation to search directly through the project's README and technical documentation. This allows the assistant to accurately explain the platform's optimization methodology, architecture, and usage instructions.
 
 # 7. Limitations
 The analysis has several limitations:

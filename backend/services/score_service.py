@@ -2,12 +2,16 @@ import json as js
 import logging as lg
 import sqlite3 as sq
 from contextlib import closing
+from typing import Annotated
 
 import pandas as pan
 
 import config.config as cn
 
 log = lg.getLogger(__name__)
+
+DB_PATH = "database/database.db"
+Injected = Annotated[str, "injected"]
 
 
 def read_thematic_score(conn: sq.Connection) -> pan.DataFrame:
@@ -40,12 +44,9 @@ def get_score(pth: str) -> dict:
     return d["Score"].to_dict()
 
 
-def get_universe(pth: str) -> dict:
+def get_universe(pth: Injected = DB_PATH) -> dict:
     """
     Return universe
-
-    Parameters:
-        pth (str): Path to database.
 
     Returns:
         universe (dict):

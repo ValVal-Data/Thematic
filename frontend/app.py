@@ -1,11 +1,13 @@
 import logging as lg
+import sys
 
 import streamlit as st
 
 lg.basicConfig(
-    level=lg.DEBUG,
+    level=lg.INFO,
     format="%(asctime)s - [%(name)s] - %(levelname)s - %(message)s",
     datefmt="%H:%M:%S",
+    handlers=[lg.StreamHandler(sys.stdout)],
 )
 log = lg.getLogger(__name__)
 

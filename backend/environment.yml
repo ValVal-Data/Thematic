@@ -1,0 +1,16 @@
+name: thematic_backend
+channels:
+  - defaults
+dependencies:
+  - chromadb
+  - fastapi
+  - langchain-text-splitters
+  - mypy
+  - numpy
+  - ollama-python
+  - ollama
+  - pandas
+  - python=3.14.7
+  - ruff
+  - scipy
+prefix: C:\Users\valen\miniconda3\envs\thematic_backend
